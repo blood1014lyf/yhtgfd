@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Starters Consultancy | Let’s Start From Scratch!</title>
+    <!-- Tailwind CSS 4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Paystack -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --midnight: #0a192f;
+            --midnight-soft: #112240;
+            --gold: #c5a059;
+            --gold-light: #e2c275;
+            --cream: #edeae1;
+        }
+        
+        body { 
+            font-family: 'Playfair Display', serif; 
+            background-color: var(--cream); 
+            color: var(--midnight); 
+            scroll-behavior: smooth;
+        }
+        
+        .sans-font { font-family: 'Inter', sans-serif; }
+        
+        [x-cloak] { display: none !important; }
+
+        /* Gold Shine Effects */
+        .gold-shine {
+            background: linear-gradient(135deg, #c5a059 0%, #f3d692 50%, #c5a059 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+        }
+        
+        .gold-bg-shine {
+            background: linear-gradient(135deg, #c5a059 0%, #f3d692 50%, #c5a059 100%);
+            background-size: 200% auto;
+            animation: shine 4s linear infinite;
+            color: white !important;
+        }
+        
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .glass { 
+            background: rgba(237, 234, 225, 0.95); 
+            backdrop-filter: blur(12px); 
+            border-bottom: 1px solid rgba(10, 25, 47, 0.1); 
+        }
+
+        .sidebar-active { 
+            background: rgba(197, 160, 89, 0.15); 
+            border-left: 4px solid var(--gold); 
+            color: white !important;
+            font-weight: 900; 
+        }
+        
+        .input-standard {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            color: #000000;
+            transition: all 0.3s ease;
+        }
+
+        .input-dark { 
+            background: rgba(255,255,255,0.05); 
+            border: 1px solid rgba(255,255,255,0.1); 
+            color: white; 
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+    </style>
+</head>
+<body x-data="app()" x-init="init()">
+
+    <!-- Public Navigation (Visible when not logged in) -->
+    <nav class="fixed w-full z-50 glass" x-show="!user && !isPortal" x-transition>
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between h-24 items-center">
+            <div class="flex items-center gap-4 cursor-pointer" @click="window.scrollTo(0,0)">
+                <div class="w-12 h-12 bg-[#0a192f] flex items-center justify-center text-white font-black text-xl border-2 border-[#c5a059]">FS</div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-black tracking-tighter leading-none text-[#0a192f]">FOR STARTERS</span>
+                    <span class="text-[10px] text-[#c5a059] tracking-[0.3em] font-black uppercase">Consultancy</span>
+                </div>
+            </div>
+            <div class="hidden xl:flex items-center space-x-8">
+                <a href="#home" class="text-[11px] font-black uppercase tracking-widest hover:text-[#c5a059] text-[#0a192f]">Home</a>
+                <a href="#about" class="text-[11px] font-black uppercase tracking-widest hover:text-[#c5a059] text-[#0a192f]">About</a>
+                <a href="#services" class="text-[11px] font-black uppercase tracking-widest hover:text-[#c5a059] text-[#0a192f]">Services</a>
+                <a href="#investment" class="text-[11px] font-black uppercase tracking-widest hover:text-[#c5a059] text-[#0a192f]">Investment</a>
+                <a href="#industries" class="text-[11px] font-black uppercase tracking-widest hover:text-[#c5a059] text-[#0a192f]">Industries</a>
+                <a href="#insights" class="text-[11px] font-black uppercase tracking-widest hover:text-[#c5a059] text-[#0a192f]">Insights</a>
+                <button @click="isPortal = true" class="text-[11px] font-black uppercase tracking-widest text-[#c5a059] border border-[#c5a059]/30 px-6 py-2 hover:bg-[#c5a059]/10 transition">Login</button>
+                <a href="#contact" class="gold-bg-shine px-8 py-3 text-white text-[11px] font-black uppercase tracking-widest rounded-sm">Consultation</a>
+            </div>
+            <div class="xl:hidden">
+                <button @click="mobileMenu = !mobileMenu" class="text-[#c5a059]"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Public Website (Single Page Scrollable Flow) -->
+    <main x-show="!user && !isPortal" class="bg-[#edeae1]">
+        
+        <!-- Home Section -->
+        <section id="home" class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+            <div class="absolute inset-0 pointer-events-none opacity-50">
+                <div class="absolute top-1/4 -right-1/4 w-96 h-96 bg-[#c5a059]/5 rounded-full blur-[120px]"></div>
+                <div class="absolute bottom-1/4 -left-1/4 w-96 h-96 bg-[#c5a059]/10 rounded-full blur-[120px]"></div>
+            </div>
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="max-w-4xl">
+                    <span class="inline-block py-2 px-5 bg-[#c5a059]/10 border border-[#c5a059]/30 text-[#c5a059] text-[10px] font-black uppercase tracking-[0.4em] mb-10">Institutional Excellence</span>
+                    <h1 class="text-6xl md:text-8xl font-black leading-tight mb-8">
+                        <span class="text-[#0a192f]">Let’s Start <br>From Scratch.</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-[#0a192f]/60 font-medium leading-relaxed max-w-2xl mb-12">
+                        Comprehensive administrative consultancy and tailored investment facilitation for high-growth startups and established SMEs.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <a href="#contact" class="gold-bg-shine text-white px-12 py-5 text-xs font-black uppercase tracking-[0.2em] shadow-2xl rounded-sm text-center">Book Consultation</a>
+                        <a href="#services" class="bg-[#0a192f]/5 border border-[#0a192f]/10 text-[#0a192f] px-12 py-5 text-xs font-black uppercase tracking-[0.2em] hover:bg-[#0a192f]/10 transition rounded-sm text-center">View Capabilities</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="pt-40 pb-20 border-t border-[#0a192f]/5">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-12 gap-20 items-center">
+                    <div class="lg:col-span-7">
+                        <h2 class="text-4xl md:text-7xl font-black mb-12 uppercase leading-tight text-[#0a192f]">We Build <br><span class="gold-shine">Institutional</span> <br>Integrity.</h2>
+                        <p class="text-xl text-[#0a192f]/70 leading-loose mb-8">For Starters Consultancy was founded on the principle that the strongest corporate structures are built from a clean slate. We don't just fix problems; we engineer institutional frameworks that allow SMEs to compete on a global stage.</p>
+                        <div class="grid md:grid-cols-2 gap-12 mt-16">
+                            <div>
+                                <h4 class="text-[#0a192f] font-black uppercase text-sm mb-4 border-l-4 border-[#c5a059] pl-4">The Philosophy</h4>
+                                <p class="text-xs text-[#0a192f]/60 leading-relaxed font-bold italic">"Let's Start From Scratch" is more than a tagline—it is our methodology. We audit every administrative layer to ensure capital readiness.</p>
+                            </div>
+                            <div>
+                                <h4 class="text-[#0a192f] font-black uppercase text-sm mb-4 border-l-4 border-[#c5a059] pl-4">The Impact</h4>
+                                <p class="text-xs text-[#0a192f]/60 leading-relaxed font-bold">Over $150M in facilitated capital and 200+ SMEs restructured for institutional expansion since 2018.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <div class="bg-white/50 backdrop-blur-sm p-12 lg:p-16 border border-[#0a192f]/5 relative shadow-2xl">
+                            <h3 class="text-3xl font-black text-[#0a192f] uppercase mb-10 tracking-tight">Executive Leadership</h3>
+                            <div class="space-y-10 relative z-10">
+                                <div>
+                                    <p class="text-sm font-black text-[#0a192f] uppercase mb-1">Marcus Sterling</p>
+                                    <p class="text-[10px] text-[#c5a059] uppercase font-black tracking-widest">Managing Partner • Strategy</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-black text-[#0a192f] uppercase mb-1">Elena Vance</p>
+                                    <p class="text-[10px] text-[#c5a059] uppercase font-black tracking-widest">Director • Compliance & Risk</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-black text-[#0a192f] uppercase mb-1">David Okafor</p>
+                                    <p class="text-[10px] text-[#c5a059] uppercase font-black tracking-widest">Head of Investment Facilitation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="pt-40 pb-20 bg-black/5">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="mb-20 text-center max-w-3xl mx-auto">
+                    <h2 class="text-4xl font-black uppercase tracking-tighter mb-6 text-[#0a192f]">Expertise & Services</h2>
+                    <p class="text-[#c5a059] uppercase text-xs font-black tracking-[0.2em]">Comprehensive Business Infrastructure</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <template x-for="service in services" :key="service.title">
+                        <div class="bg-white/80 backdrop-blur-sm p-10 border border-[#0a192f]/5 hover:border-[#c5a059]/50 transition group shadow-sm">
+                            <div class="w-12 h-12 flex items-center justify-center text-[#c5a059] border border-[#c5a059]/30 mb-8 font-black text-xl" x-text="service.id"></div>
+                            <h3 class="text-xl font-black text-[#0a192f] uppercase mb-6 tracking-wide" x-text="service.title"></h3>
+                            <p class="text-sm text-[#0a192f]/70 leading-loose sans-font" x-text="service.description"></p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- Investment Section -->
+        <section id="investment" class="pt-40 pb-20">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="text-[#c5a059] text-[10px] font-black uppercase tracking-[0.4em] mb-8 block">Capital Bridge</span>
+                        <h2 class="text-4xl md:text-6xl font-black text-[#0a192f] mb-8 uppercase leading-tight">Investment <br><span class="gold-shine">Facilitation.</span></h2>
+                        <p class="text-lg text-[#0a192f]/60 mb-12 leading-loose">We serve as the institutional bridge between high-growth ventures and global capital. Our facilitation model is built on transparency and regulatory compliance.</p>
+                        <div class="space-y-8">
+                            <div class="flex gap-6 items-start">
+                                <div class="w-10 h-10 bg-[#c5a059]/10 border border-[#c5a059]/30 flex items-center justify-center text-[#c5a059] font-black shrink-0">01</div>
+                                <div>
+                                    <h5 class="text-[#0a192f] font-black uppercase text-sm mb-2">Pre-Vetting Process</h5>
+                                    <p class="text-xs text-[#0a192f]/60 leading-relaxed font-bold">Every venture undergoes a 45-point audit before entering our marketplace.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 items-start">
+                                <div class="w-10 h-10 bg-[#c5a059]/10 border border-[#c5a059]/30 flex items-center justify-center text-[#c5a059] font-black shrink-0">02</div>
+                                <div>
+                                    <h5 class="text-[#0a192f] font-black uppercase text-sm mb-2">Deal Structuring</h5>
+                                    <p class="text-xs text-[#0a192f]/60 leading-relaxed font-bold">We advise on valuation, instrument selection, and term-sheet negotiation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/80 border border-[#0a192f]/10 p-12 lg:p-20 shadow-xl">
+                        <h3 class="text-2xl font-black text-[#0a192f] uppercase mb-10 italic">Institutional Network</h3>
+                        <div class="space-y-6 sans-font">
+                            <div class="flex justify-between border-b border-[#0a192f]/10 pb-4">
+                                <span class="text-[#0a192f]/50 text-[10px] font-black uppercase">Active VC Partners</span>
+                                <span class="text-[#0a192f] font-black text-sm">45+</span>
+                            </div>
+                            <div class="flex justify-between border-b border-[#0a192f]/10 pb-4">
+                                <span class="text-[#0a192f]/50 text-[10px] font-black uppercase">Avg. Deal Size</span>
+                                <span class="text-[#0a192f] font-black text-sm">$850k - $4M</span>
+                            </div>
+                        </div>
+                        <button @click="isPortal = true" class="w-full gold-bg-shine text-white py-5 text-xs font-black uppercase tracking-widest mt-12 shadow-lg">Apply for Funding</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industries Section -->
+        <section id="industries" class="pt-40 pb-20 bg-black/5">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="mb-20">
+                    <h2 class="text-4xl md:text-6xl font-black uppercase mb-8 text-[#0a192f]">Specialized <span class="gold-shine">Verticals</span></h2>
+                    <p class="text-xl text-[#0a192f]/60 max-w-2xl leading-relaxed">We possess deep domain expertise across critical growth sectors in global emerging markets.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <template x-for="industry in [
+                        {name:'Logistics & Supply Chain', bio:'Optimizing cross-border infrastructure.'},
+                        {name:'AgriTech & Processing', bio:'Facilitating capital for value-addition ventures.'},
+                        {name:'FinTech & Payments', bio:'Building regulatory backbones for finance.'},
+                        {name:'Renewable Energy', bio:'Developing decentralized power grids.'}
+                    ]" :key="industry.name">
+                        <div class="bg-white/80 p-10 border border-[#0a192f]/5 hover:border-[#c5a059]/50 transition group">
+                            <h4 class="text-lg font-black uppercase text-[#0a192f] mb-4 group-hover:text-[#c5a059]" x-text="industry.name"></h4>
+                            <p class="text-xs text-[#0a192f]/50 leading-relaxed font-bold" x-text="industry.bio"></p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section id="insights" class="pt-40 pb-20">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-4xl font-black uppercase mb-16 text-[#0a192f]">Resources & <span class="gold-shine">Insights</span></h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <template x-for="post in blog" :key="post.title">
+                        <div class="group cursor-pointer">
+                            <div class="h-64 bg-[#0a192f]/10 mb-6 overflow-hidden relative">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0a192f]/40 to-transparent"></div>
+                                <div class="absolute bottom-6 left-6">
+                                    <span class="bg-[#c5a059] text-white px-3 py-1 text-[9px] font-black uppercase" x-text="post.tag"></span>
+                                </div>
+                            </div>
+                            <h3 class="text-2xl font-black text-[#0a192f] mb-4 group-hover:text-[#c5a059] transition uppercase" x-text="post.title"></h3>
+                            <p class="text-[#0a192f]/60 text-sm leading-relaxed mb-4" x-text="post.excerpt"></p>
+                            <span class="text-[10px] font-black text-[#c5a059] uppercase tracking-widest border-b border-[#c5a059]/30 pb-1">Read Publication</span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="pt-40 pb-40 bg-black/5">
+            <div class="max-w-5xl mx-auto px-6">
+                <div class="bg-white/80 backdrop-blur-md border border-[#0a192f]/10 p-12 md:p-20 shadow-2xl">
+                    <h2 class="text-4xl font-black uppercase mb-12 text-center text-[#0a192f]">Inquiry & <span class="gold-shine">Booking</span></h2>
+                    <form @submit.prevent="alert('Formal Inquiry Transmitted.')" class="grid md:grid-cols-2 gap-10">
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-[10px] font-black uppercase text-[#0a192f]/50 mb-2">Company Name</label>
+                                <input type="text" required class="w-full px-5 py-4 input-standard bg-white/50 text-[#0a192f]">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black uppercase text-[#0a192f]/50 mb-2">Service Type</label>
+                                <select class="w-full px-5 py-4 input-standard bg-white/50 text-[#0a192f]">
+                                    <option>Admin Consultancy</option>
+                                    <option>Investment Facilitation</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-[10px] font-black uppercase text-[#0a192f]/50 mb-2">Message</label>
+                                <textarea rows="5" class="w-full px-5 py-4 input-standard bg-white/50 text-[#0a192f]"></textarea>
+                            </div>
+                            <button type="submit" class="w-full gold-bg-shine text-white py-5 text-xs font-black uppercase tracking-widest">Submit Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Public Footer -->
+        <footer class="bg-[#edeae1] py-20 border-t border-[#0a192f]/10">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-10 h-10 bg-[#0a192f] flex items-center justify-center text-white font-black text-sm border-2 border-[#c5a059]">FS</div>
+                        <span class="text-sm font-black tracking-[0.2em] text-[#0a192f] uppercase">FOR STARTERS</span>
+                    </div>
+                    <p class="text-[#0a192f]/60 text-sm max-w-sm mb-8">"Let’s Start From Scratch!" Blueprint for institutional growth.</p>
+                </div>
+                <div>
+                    <h4 class="text-[#0a192f] text-[10px] font-black uppercase mb-6">Internal</h4>
+                    <ul class="space-y-4 text-xs text-[#0a192f]/60">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-[#0a192f] text-[10px] font-black uppercase mb-6">Legal</h4>
+                    <ul class="space-y-4 text-xs text-[#0a192f]/60 font-bold">
+                        <li>Terms of Engagement</li>
+                        <li>Privacy Policy</li>
+                        <li>Risk Disclosure</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-6 mt-20 pt-10 border-t border-[#0a192f]/5 text-[10px] text-[#0a192f]/40 font-black uppercase tracking-widest text-center">
+                &copy; 2025 For Starters Consultancy International. All rights reserved.
+            </div>
+        </footer>
+    </main>
+
+    <!-- Portal Handshake (Login) - Full Midnight Blue Background -->
+    <div x-show="isPortal && !user" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center bg-[#0a192f] px-6 py-20 overflow-y-auto">
+        <div class="max-w-6xl w-full grid lg:grid-cols-2 bg-[#0a192f] shadow-2xl rounded-lg border border-white/5 overflow-hidden">
+            <div class="p-12 lg:p-20">
+                <div class="text-left mb-12">
+                    <div @click="isPortal = false" class="cursor-pointer w-16 h-16 bg-[#0a192f] flex items-center justify-center text-white font-black mb-8 text-2xl border-2 border-[#c5a059]">FS</div>
+                    <h2 class="text-4xl font-black uppercase tracking-tight text-white mb-2">Secure Access</h2>
+                    <p class="text-[#c5a059] text-[10px] font-black uppercase tracking-[0.3em]">Institutional Verification Required</p>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-[9px] font-black text-white/40 uppercase mb-2">Persona</label>
+                        <select x-model="auth.role" class="w-full px-5 py-4 text-sm text-black bg-white border-0 font-black">
+                            <option value="client">Business Client</option>
+                            <option value="investor">Institutional Investor</option>
+                            <option value="admin">Firm Administrator</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[9px] font-black text-white/40 uppercase mb-2">Email</label>
+                        <input type="email" x-model="auth.email" placeholder="name@firm.com" class="w-full px-5 py-4 input-dark text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] font-black text-white/40 uppercase mb-2">Password</label>
+                        <input type="password" x-model="auth.password" placeholder="••••••••" class="w-full px-5 py-4 input-dark text-sm">
+                    </div>
+                    <button @click="login()" :disabled="isLoggingIn" class="w-full gold-bg-shine text-white py-5 text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-3">
+                        <template x-if="isLoggingIn">
+                            <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                        </template>
+                        <span x-text="isLoggingIn ? 'Establishing Secure Link...' : 'Establish Session'"></span>
+                    </button>
+                    <button @click="isPortal = false" class="w-full text-[9px] font-black text-white/30 uppercase tracking-widest mt-6 hover:text-white transition">Return to Public Site</button>
+                </div>
+            </div>
+            <!-- Relevant JPEGs -->
+            <div class="hidden lg:grid grid-cols-1 gap-0 bg-black/20">
+                <div class="relative group overflow-hidden h-1/3">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800" alt="Consultancy" class="w-full h-full object-cover transition duration-700 opacity-60">
+                    <div class="absolute inset-0 bg-[#0a192f]/40 flex items-center justify-center"><span class="text-white text-xs font-black uppercase tracking-widest border border-white/30 px-6 py-2">Consultancy</span></div>
+                </div>
+                <div class="relative group overflow-hidden h-1/3">
+                    <img src="https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?auto=format&fit=crop&q=80&w=800" alt="Investment" class="w-full h-full object-cover transition duration-700 opacity-60">
+                    <div class="absolute inset-0 bg-[#0a192f]/40 flex items-center justify-center"><span class="text-white text-xs font-black uppercase tracking-widest border border-white/30 px-6 py-2">Investment</span></div>
+                </div>
+                <div class="relative group overflow-hidden h-1/3">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800" alt="Administration" class="w-full h-full object-cover transition duration-700 opacity-60">
+                    <div class="absolute inset-0 bg-[#0a192f]/40 flex items-center justify-center"><span class="text-white text-xs font-black uppercase tracking-widest border border-white/30 px-6 py-2">Administration</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portal Dashboard - Midnight Blue Environment -->
+    <div x-show="user" x-cloak class="fixed inset-0 z-[200] flex overflow-hidden bg-[#0a192f] text-white">
+        <!-- Sidebar -->
+        <aside class="w-72 border-r border-white/10 flex flex-col flex-shrink-0 bg-[#0a192f]">
+            <div class="p-8 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-white flex items-center justify-center text-[#0a192f] font-black text-xs border-2 border-[#c5a059]">FS</div>
+                    <span class="text-xs font-black tracking-widest uppercase text-white">Portal Terminal</span>
+                </div>
+            </div>
+            <nav class="flex-1 overflow-y-auto p-6 space-y-1">
+                <p class="text-[9px] font-black text-white/30 uppercase tracking-widest px-4 mb-4">Core</p>
+                <button @click="navigateTo('dashboard')" :class="portalTab === 'dashboard' ? 'sidebar-active' : 'text-white/40 hover:text-white'" class="w-full flex items-center px-4 py-3 text-[10px] font-black uppercase tracking-widest transition">Dashboard</button>
+                <button @click="navigateTo('messages')" :class="portalTab === 'messages' ? 'sidebar-active' : 'text-white/40 hover:text-white'" class="w-full flex items-center px-4 py-3 text-[10px] font-black uppercase tracking-widest transition">Messages</button>
+                <button @click="navigateTo('profile')" :class="portalTab === 'profile' ? 'sidebar-active' : 'text-white/40 hover:text-white'" class="w-full flex items-center px-4 py-3 text-[10px] font-black uppercase tracking-widest transition">Account</button>
+
+                <!-- Persona Specific Nav -->
+                <template x-if="user?.role === 'client'">
+                    <div class="pt-6 space-y-1">
+                        <p class="text-[9px] font-black text-white/30 uppercase tracking-widest px-4 mb-4">Operations</p>
+                        <button @click="navigateTo('my-services')" :class="portalTab === 'my-services' ? 'sidebar-active' : 'text-white/40 hover:text-white'" class="w-full flex items-center px-4 py-3 text-[10px] font-black uppercase tracking-widest transition">Projects</button>
+                        <button @click="navigateTo('documents')" :class="portalTab === 'documents' ? 'sidebar-active' : 'text-white/40 hover:text-white'" class="w-full flex items-center px-4 py-3 text-[10px] font-black uppercase tracking-widest transition">Document Vault</button>
+                        <button @click="navigateTo('billing')" :class="portalTab === 'billing' ? 'sidebar-active' : 'text-white/40 hover:text-white'" class="w-full flex items-center px-4 py-3 text-[10px] font-black uppercase tracking-widest transition">Billing</button>
+                    </div>
+                </template>
+
+                <template x-if="user?.role === 'admin'">
+                    <div class="pt-6 space-y-1">
+                        <p class="text-[9px] font-black text-white/30 uppercase tracking-widest px-4 mb-4">Firm Management</p>
+                        <button @click="navigateTo('users')" :class="portalTab === 'users' ? 'sidebar-active' : 'text-white/40 hover:text-white'" class="w-full flex items-center px-4 py-3 text-[10px] font-black uppercase tracking-widest transition">Users</button>
+                        <button @click="navigateTo('pipeline')" :class="portalTab === 'pipeline' ? 'sidebar-active' : 'text-white/40 hover:text-white'" class="w-full flex items-center px-4 py-3 text-[10px] font-black uppercase tracking-widest transition">Deal Pipeline</button>
+                        <button @click="navigateTo('architecture')" :class="portalTab === 'architecture' ? 'sidebar-active' : 'text-white/40 hover:text-white'" class="w-full flex items-center px-4 py-3 text-[10px] font-black uppercase tracking-widest transition">System Architecture</button>
+                    </div>
+                </template>
+            </nav>
+            <div class="p-8 border-t border-white/10 bg-white/5">
+                <button @click="logout()" class="w-full text-[9px] font-black text-white/40 uppercase hover:text-white transition">Terminate Session</button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-y-auto bg-[#0a192f]">
+            <header class="h-20 border-b border-white/10 px-10 flex items-center justify-between">
+                <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-[#c5a059]" x-text="portalTab.replace('-', ' ')"></h2>
+                <div class="text-[9px] font-black uppercase text-white/40" x-text="'Authorized: ' + user?.name"></div>
+            </header>
+
+            <div class="p-10 max-w-7xl">
+                <!-- Simple Dashboard -->
+                <div x-show="portalTab === 'dashboard'">
+                    <h1 class="text-3xl font-black uppercase mb-10 text-white">Terminal Overview</h1>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white/5 p-10 border border-white/10">
+                            <p class="text-[9px] font-black text-white/40 uppercase mb-4 tracking-widest">Global Status</p>
+                            <p class="text-4xl font-black text-green-500 uppercase">OPTIMAL</p>
+                        </div>
+                        <div class="bg-white/5 p-10 border border-white/10">
+                            <p class="text-[9px] font-black text-white/40 uppercase mb-4 tracking-widest">Active Links</p>
+                            <p class="text-4xl font-black text-[#c5a059]">12</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin: Architecture Schema -->
+                <div x-show="portalTab === 'architecture' && user?.role === 'admin'">
+                    <h1 class="text-3xl font-black uppercase mb-10 text-white">Prisma <span class="gold-shine">Schema</span></h1>
+                    <pre class="bg-black/40 p-10 rounded text-[10px] font-mono text-slate-300 border border-white/10 overflow-auto">
+// For Starters Consultancy | Prisma Schema
+model User {
+  id    String @id @default(uuid())
+  email String @unique
+  role  Role   @default(CLIENT)
+  logs  AuditLog[]
+}
+
+model Company {
+  id      String @id @default(uuid())
+  name    String
+  invoices Invoice[]
+}
+
+enum Role {
+  ADMIN
+  CLIENT
+  INVESTOR
+}
+                    </pre>
+                </div>
+
+                <!-- Messages -->
+                <div x-show="portalTab === 'messages'">
+                    <h1 class="text-3xl font-black uppercase mb-10 text-white">Communications</h1>
+                    <div class="bg-white/5 border border-white/10 p-10 text-center">
+                        <p class="text-white/40 text-xs font-black uppercase tracking-widest">Channel Secure. No active transmissions.</p>
+                    </div>
+                </div>
+
+                <!-- Billing -->
+                <div x-show="portalTab === 'billing'">
+                    <h1 class="text-3xl font-black uppercase mb-10 text-white">Invoicing</h1>
+                    <template x-for="inv in db.invoices" :key="inv.id">
+                        <div class="bg-white/5 p-8 border border-white/10 mb-4 flex justify-between items-center">
+                            <div>
+                                <p class="text-[10px] font-black text-[#c5a059] uppercase tracking-widest" x-text="inv.id"></p>
+                                <p class="text-xl font-black" x-text="inv.description"></p>
+                            </div>
+                            <button @click="pay(inv)" class="gold-bg-shine px-8 py-3 text-[10px] font-black uppercase">Settle Now</button>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Chatbot UI -->
+    <div x-data="chatbot()" x-cloak class="fixed bottom-8 right-8 z-[300]">
+        <button @click="isOpen = !isOpen" class="w-16 h-16 gold-bg-shine rounded-full shadow-2xl flex items-center justify-center text-white transition-transform hover:scale-110">
+            <svg x-show="!isOpen" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+            <svg x-show="isOpen" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <div x-show="isOpen" class="absolute bottom-20 right-0 w-96 bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-100">
+            <div class="bg-[#0a192f] p-6 text-white font-black text-xs uppercase tracking-widest">Firm Intelligence</div>
+            <div class="h-80 overflow-y-auto p-6 bg-slate-50 space-y-4">
+                <template x-for="msg in messages">
+                    <div :class="msg.role === 'ai' ? 'text-left' : 'text-right'">
+                        <div :class="msg.role === 'ai' ? 'bg-slate-200 text-slate-800' : 'bg-[#c5a059] text-white'" class="inline-block p-4 text-xs rounded-xl" x-text="msg.content"></div>
+                    </div>
+                </template>
+            </div>
+            <form @submit.prevent="sendMessage()" class="p-4 border-t border-slate-100 flex gap-2">
+                <input x-model="input" type="text" placeholder="Inquire..." class="flex-1 px-4 py-3 bg-slate-100 text-xs rounded-lg outline-none focus:border-[#c5a059]">
+                <button type="submit" class="bg-[#0a192f] text-white px-4 py-2 rounded-lg text-xs font-black uppercase tracking-widest">Ask</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function chatbot() {
+            return {
+                isOpen: false,
+                input: '',
+                messages: [{ role: 'ai', content: 'Institutional Greetings. How may I assist?' }],
+                sendMessage() {
+                    if(!this.input) return;
+                    this.messages.push({ role: 'user', content: this.input });
+                    const reply = this.input.toLowerCase().includes('services') ? 'We offer Admin Strategy and Capital Facilitation.' : 'Our consultants will facilitate your request.';
+                    this.input = '';
+                    setTimeout(() => this.messages.push({ role: 'ai', content: reply }), 500);
+                }
+            }
+        }
+
+        function app() {
+            return {
+                isPortal: false,
+                user: null,
+                portalTab: 'dashboard',
+                mobileMenu: false,
+                auth: { email: '', password: '', role: 'client' },
+                isLoggingIn: false,
+                services: [
+                    { id: '01', title: 'Admin Strategy', description: 'Institutional governance frameworks.' },
+                    { id: '02', title: 'Capital Bridges', description: 'Tailored investment facilitation.' },
+                    { id: '03', title: 'Compliance Audit', description: 'Rigorous regulatory health checks.' }
+                ],
+                blog: [
+                    { tag: 'Strategy', title: 'Blueprint 2025', excerpt: 'Building institutional architectures.' },
+                    { tag: 'Capital', title: 'Venture Facilitation', excerpt: 'Bridging capital in emerging markets.' }
+                ],
+                db: {
+                    invoices: [{ id: 'INV-4092', description: 'Phase I Retainer', amount: 8500, status: 'Unpaid' }],
+                    users: [{ name: 'ADMIN', email: 'admin@fs.com', role: 'admin' }]
+                },
+                init() {
+                    const session = localStorage.getItem('fs_session_v2');
+                    if (session) this.user = JSON.parse(session);
+                },
+                login() {
+                    this.isLoggingIn = true;
+                    setTimeout(() => {
+                        this.user = { name: this.auth.email.split('@')[0].toUpperCase(), role: this.auth.role };
+                        localStorage.setItem('fs_session_v2', JSON.stringify(this.user));
+                        this.isLoggingIn = false;
+                        this.isPortal = true;
+                        this.portalTab = 'dashboard';
+                    }, 1000);
+                },
+                logout() {
+                    this.user = null;
+                    localStorage.removeItem('fs_session_v2');
+                    this.isPortal = false;
+                },
+                navigateTo(tab) { this.portalTab = tab; },
+                pay(inv) {
+                    const handler = PaystackPop.setup({
+                        key: 'pk_test_demo', 
+                        email: 'client@startup.com',
+                        amount: inv.amount * 100,
+                        callback: () => alert('Payment Succeeded.')
+                    });
+                    handler.openIframe();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
